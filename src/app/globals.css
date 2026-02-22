@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Figtree Font */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap');
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-sans text-ink bg-surface-cream;
+    font-feature-settings: 'liga' 1, 'calt' 1, 'kern' 1;
+  }
+
+  ::selection {
+    @apply bg-brand-green/15 text-ink;
+  }
+
+  /* Smooth focus states */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand-green ring-offset-2 ring-offset-surface-cream;
+  }
+}
+
+@layer components {
+  /* Container */
+  .container-main {
+    @apply max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8;
+  }
+
+  .container-narrow {
+    @apply max-w-[900px] mx-auto px-5 sm:px-6 lg:px-8;
+  }
+
+  .container-wide {
+    @apply max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center font-semibold rounded-full
+           transition-all duration-300 ease-out-expo
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn px-8 py-4
+           bg-ink text-white
+           hover:bg-ink/90 active:scale-[0.98]
+           focus-visible:ring-ink;
+  }
+
+  .btn-secondary {
+    @apply btn px-8 py-4
+           bg-white text-ink border border-ink/10
+           hover:border-ink/20 hover:bg-surface-cream active:scale-[0.98]
+           focus-visible:ring-ink/50;
+  }
+
+  .btn-accent {
+    @apply btn px-8 py-4
+           bg-brand-green text-white
+           hover:bg-brand-green-dark active:scale-[0.98]
+           focus-visible:ring-brand-green;
+  }
+
+  .btn-ghost {
+    @apply btn px-5 py-2.5
+           text-ink hover:bg-ink/5
+           focus-visible:ring-ink/30;
+  }
+
+  .btn-sm {
+    @apply px-5 py-2.5 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-10 py-5 text-lg;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-3xl p-8
+           border border-ink/[0.04]
+           transition-all duration-300 ease-out-expo;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-card hover:border-ink/[0.08] hover:-translate-y-0.5;
+  }
+
+  .card-elevated {
+    @apply card shadow-soft;
+  }
+
+  /* Section styles */
+  .section {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  .section-compact {
+    @apply py-14 md:py-20;
+  }
+
+  .section-large {
+    @apply py-24 md:py-32 lg:py-40;
+  }
+
+  /* Typography helpers */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-green to-brand-green-light bg-clip-text text-transparent;
+  }
+
+  /* Icon containers */
+  .icon-box {
+    @apply w-12 h-12 rounded-2xl flex items-center justify-center;
+  }
+
+  .icon-box-sm {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center;
+  }
+
+  .icon-box-lg {
+    @apply w-16 h-16 rounded-2xl flex items-center justify-center;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-in {
+    animation: fadeInUp 0.7s ease-out forwards;
+  }
+
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+
+  /* Scroll margin for anchor links */
+  .scroll-mt-header {
+    scroll-margin-top: 100px;
+  }
+}
+
+/* Custom scrollbar */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #FAF6F3;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D4D4D4;
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A3A3A3;
+  }
+}
