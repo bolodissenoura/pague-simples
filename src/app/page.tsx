@@ -19,7 +19,7 @@ export default function Home() {
         <HeroSection />
 
         {/* 2. Social Proof - Credibilidade */}
-        <SocialProofSection />
+        {/* <SocialProofSection /> */}
 
         {/* 3. O Movimento do Mercado - Problem / Why Now */}
         <ProblemSection />
